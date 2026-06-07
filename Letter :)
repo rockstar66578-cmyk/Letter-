@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Best Friend Day! 💖</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec, #ffb3c6);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Sparkle & Heart Background Animation */
+        .sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: floatUp 6s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Heading */
+        h1 {
+            color: #fb6f92;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            z-index: 2;
+        }
+
+        /* 3D Card Container */
+        .card-container {
+            width: 340px;
+            height: 540px; /* Perfectly scaled to fit your custom layout */
+            perspective: 1000px;
+            z-index: 2;
+            cursor: pointer;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border-radius: 20px;
+        }
+
+        /* Class added by JavaScript to flip the card */
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        /* Card Faces */
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            text-align: center;
+        }
+
+        /* Front Face styling */
+        .card-front {
+            background-color: #ffffff;
+            border: 4px solid #ffc2d1;
+        }
+
+        .card-front .letter-icon {
+            font-size: 5rem;
+            animation: pulse 1.5s infinite;
+            margin-bottom: 15px;
+        }
+
+        .card-front p {
+            color: #ff758f;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Back Face styling */
+        .card-back {
+            background-color: #fff0f3;
+            border: 4px solid #ffb3c6;
+            transform: rotateY(180deg);
+            justify-content: space-around;
+        }
+
+        .card-back h2 {
+            color: #ff4d6d;
+            font-size: 1.6rem;
+            margin-top: 5px;
+        }
+
+        /* Emojis Layout Bar */
+        .emoji-bar {
+            font-size: 1.5rem;
+            margin: 5px 0;
+            letter-spacing: 3px;
+        }
+
+        .card-back p {
+            color: #594a4e;
+            font-size: 0.92rem;
+            line-height: 1.45;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .card-back .footer-sparkle {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        /* Simple Pulse Animation */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div class="sparkles" id="sparklesContainer"></div>
+
+    <h1>Happy Best Friend Day! ✨</h1>
+
+    <div class="card-container" onclick="openCard(this)">
+        <div class="card" id="mainCard">
+            <div class="card-face card-front">
+                <div class="letter-icon">💌</div>
+                <p>Tap to open your card!</p>
+            </div>
+            <div class="card-face card-back">
+                <h2>To My Bestesttt Friend!</h2>
+                
+                <div class="emoji-bar">🌻🌷💝🌹💐</div>
+
+                <p>Thank you for always being by my side and filling my life with so much happiness, laughter, and beautiful memories. 🌺🌻 Your friendship means more to me than words can truly express. 💗✨</p>
+                <p>On this special day, I wish you endless happiness, good health, and success in everything you do. 🌹🌸 May you keep growing, achieving your dreams, overcoming every challenge, and reaching all the goals you've set for yourself. 💖✨</p>
+                <p>You deserve all the love, joy, and wonderful things this world has to offer. 🌷💕 Thank you for being such an amazing friend. Wishing you a future filled with countless smiles, unforgettable moments, and endless blessings :) 💓😊💐</p>
+                
+                <div class="footer-sparkle">🥹🫶💕</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Function to handle card flip and confetti
+        function openCard(container) {
+            const card = container.querySelector('.card');
+            
+            if (!card.classList.contains('flipped')) {
+                card.classList.add('flipped');
+                
+                // Trigger confetti burst
+                confetti({
+                    particleCount: 150,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#ff4d6d', '#ff758f', '#ffb3c6', '#fff0f3', '#ffc2d1']
+                });
+            } else {
+                card.classList.remove('flipped');
+            }
+        }
+
+        // 2. Automatically generate floating background sparkles and 💖 hearts
+        const container = document.getElementById('sparklesContainer');
+        const sparkleEmojis = ['💖', '✨'];
+        
+        for (let i = 0; i < 25; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            sparkle.innerText = sparkleEmojis[Math.floor(Math.random() * sparkleEmojis.length)];
+            
+            // Randomize position and animation delay
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.animationDelay = Math.random() * 6 + 's';
+            sparkle.style.fontSize = (Math.random() * 1.2 + 1) + 'rem';
+            
+            container.appendChild(sparkle);
+        }
+    </script>
+</body>
+</html>
